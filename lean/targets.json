@@ -9,5 +9,35 @@
   "harness_revision": "7c4d354f939d2feac97eac7fb0ee0a1ef09fe091",
   "repository": "lean4human/L4H-20261209-163730-9D7A-AMRStrictMajorityQuantumHedging",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Alice prepares $n$ copies of the two-qubit state vector\n$$\nu_\\alpha=\\alpha|00\\rangle+\\sqrt{1-\\alpha^2}|11\\rangle.\n$$\nShe sends the first qubit of each pair to Bob and retains the second. Bob applies a single joint quantum channel and returns $n$ qubits. Alice measures each returned qubit together with its retained partner using the projective measurement $\\{I-P_\\theta,P_\\theta\\}$, where $P_\\theta=v_\\theta v_\\theta^*$ and $v_\\theta=\\cos\\theta\\,|00\\rangle+\\sin\\theta\\,|11\\rangle$. Outcome $P_\\theta$ counts as a win for Bob.\n\nFor every strict-majority threshold $n/2<k\\le n$ and all allowed $\\alpha,\\theta$, is there a channel that guarantees at least $k$ wins with probability one if and only if $\\alpha^2=\\cos^2\\theta$, the condition for certainty in a single game?",
+          "title": "Arunachalam–Molina–Russo conjecture on the strict-majority threshold for perfect quantum hedging",
+          "value": "Even a joint channel acting on every received qubit cannot turn a single game with success probability below one into a guaranteed strict majority of wins."
+        },
+        "zh": {
+          "statement": "Alice 制备 $n$ 份双量子比特态向量\n$$\nu_\\alpha=\\alpha|00\\rangle+\\sqrt{1-\\alpha^2}|11\\rangle.\n$$\n她把每一对的第一个量子比特发给 Bob，保留第二个。Bob 施加一个联合量子信道，返回 $n$ 个量子比特。Alice 对每个返回的量子比特及其保留的对应比特做投影测量 $\\{I-P_\\theta,P_\\theta\\}$，其中 $P_\\theta=v_\\theta v_\\theta^*$，$v_\\theta=\\cos\\theta\\,|00\\rangle+\\sin\\theta\\,|11\\rangle$。测得 $P_\\theta$ 计为 Bob 获胜一局。\n\n对每个严格多数阈值 $n/2<k\\le n$ 和所有允许的 $\\alpha,\\theta$，存在使 Bob 以概率一赢得至少 $k$ 局的信道，是否等价于 $\\alpha^2=\\cos^2\\theta$，即单局可必胜的条件？",
+          "title": "Arunachalam–Molina–Russo 关于完美量子对冲的严格多数阈值猜想",
+          "value": "即使允许对所有收到的量子比特施加联合信道，只要单局无法必胜，就无法保证赢得严格多数的局数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Srinivasan Arunachalam",
+          "Abel Molina",
+          "Vincent Russo"
+        ],
+        "locator": "Section 5, Discussion, printed and PDF p. 14, third paragraph, numerical conjecture beginning “Based on our current numerical evidence”. The game and parallel repetition are defined in Section 3, p. 5, Eqs. (1)–(4).",
+        "path": "README.md",
+        "prior_credit": "Arunachalam, Molina and Russo give the at-least-one-win angle range on the stated trigonometric domain in Theorem 2 and propose the strict-majority threshold in Section 5 based on numerical evidence. TrureTuring proves the strict-majority equivalence for every real angle in D5.S3.Quantum.Information.HedgingMajorityThreshold.result at 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5. The registered target uses the angle interval from Section 3.",
+        "revision": "a57e6927dcf335e8437a662f5cfd7eeecd46c377",
+        "sha256": "1440d822987c528c64b0f4becc55e51b0cca5b6d04f267a3860da9739f91734f"
+      },
+      "state": "preparing",
+      "target_digest": "0ecd1c30a5058bfaff8e41597f4d9a9c7da222555ef4bbbc2f8fe01d844d07a1"
+    }
+  }
 }

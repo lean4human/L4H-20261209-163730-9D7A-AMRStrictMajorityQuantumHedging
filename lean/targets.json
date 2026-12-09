@@ -24,6 +24,30 @@
           "value": "即使允许对所有收到的量子比特施加联合信道，只要单局无法必胜，就无法保证赢得严格多数的局数。"
         }
       },
+      "review": {
+        "boundary_cases": "The range includes n = k = 1, k = n and α = 1. Its strict lower bound on k excludes the half boundary.",
+        "correspondence": {
+          "conclusion": "A channel guarantees at least k wins precisely when α² equals cos² θ. The equality characterizes single-game certainty.",
+          "correspondence": "Kraus completeness encodes a finite-dimensional CPTP map. Outcomes with at least k labels 1 give a sum of pairwise orthogonal projections. Tracing against the output tests whether the event has probability one.",
+          "definitions": "Section 3 equations (1)–(4) give the common input vector, win projection, complementary projection and joint channel. The target uses their computational-basis matrices.",
+          "hypotheses": "The target takes natural n and k with n < 2k and k ≤ n, α in (0,1], and θ in [0,2π). Individual registers are qubits.",
+          "reviewer": "site-review-ACAt3OwspWA14iyro5aAtreA6TAEj4wpd9lNR74KLqo",
+          "scope": "The proposition fixes the strict-majority conjecture for the ordinary Section 3 game on the full parameter domain specified there.",
+          "source_statement": "Section 5, p. 14, proposes from numerical evidence that Bob cannot perfectly hedge more than n/2 of the Section 3 games."
+        },
+        "dependencies": "The frozen proposition imports Mathlib. Its interpretation uses the source channel and measurement definitions. The TrureTuring result supplies a later proof of this claim.",
+        "domains": "The pairs of words in Fin n → Fin 2 index complex operators on the n returned and n retained qubits.",
+        "evidence": {
+          "audit_sha256": "4ecdb9d4a154f527d5805ba1b0f29adfbeb470cdee5e69a798796e69c66e2591",
+          "owner_pull_request": 1,
+          "proposal_sha256": "0731980a92b4cc772816855c6cfa416a8623046ec88d235aad828e5540d0c21e"
+        },
+        "nonvacuity": "The identity channel attains certainty for α = 1 and θ = 0. Other admissible parameters such as α = 1 and θ = π/4 fail the single-game criterion.",
+        "preparer": "site-publication-a57e6927dcf335e8437a662f5cfd7eeecd46c377",
+        "reviewer": "site-review-ACAt3OwspWA14iyro5aAtreA6TAEj4wpd9lNR74KLqo",
+        "source_sha256": "1440d822987c528c64b0f4becc55e51b0cca5b6d04f267a3860da9739f91734f",
+        "target_digest": "0ecd1c30a5058bfaff8e41597f4d9a9c7da222555ef4bbbc2f8fe01d844d07a1"
+      },
       "source": {
         "authors": [
           "Srinivasan Arunachalam",
@@ -36,7 +60,7 @@
         "revision": "a57e6927dcf335e8437a662f5cfd7eeecd46c377",
         "sha256": "1440d822987c528c64b0f4becc55e51b0cca5b6d04f267a3860da9739f91734f"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "0ecd1c30a5058bfaff8e41597f4d9a9c7da222555ef4bbbc2f8fe01d844d07a1"
     }
   }

@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The pair n = k = 1 is allowed. The premise fails at k = n/2 and includes k = n for each positive n.",
+      "clause": "strict-majority-domain",
+      "conclusion": "Every admissible combination has a corresponding question about the equivalence between certain strategy existence and the single-game criterion.",
+      "definitions": "The inequality n < 2 * k expresses a strict majority k > n/2, where the manuscript division gives the exact half.",
+      "dependencies": "The domain follows from the repeated game in Section 3 and the strict numerical threshold in Section 5.",
+      "hypotheses": "The upper bounds k ≤ n and α ≤ 1 are inclusive. The angle lies in [0, 2π), and α lies in (0, 1].",
+      "nonvacuity": "For example n = k = 1, α = 1 and θ = 0 satisfy every domain hypothesis.",
+      "quantifiers": "The target universally quantifies natural n and k, followed by real parameters α and θ under the stated size and interval constraints.",
+      "scope_and_credit": "The strict threshold is the proposal of the three paper authors. A classification of all smaller thresholds is a neighboring question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At α = 1 only the all-zero input coefficient survives. At α = 1/√2 each pair is maximally entangled.",
+      "clause": "shared-input",
+      "conclusion": "The outer product at Target.lean line 25 represents the density matrix of the normalized pure n-copy input state.",
+      "definitions": "Shared amplitudes at 00 and 11 are α and the nonnegative square root of 1 − α². Their coordinatewise product gives the n-copy vector.",
+      "dependencies": "These definitions instantiate Section 3 equation (1) and the n input pairs in equation (3).",
+      "hypotheses": "The interval 0 < α ≤ 1 makes the radicand nonnegative and the two amplitudes have squared moduli summing to one.",
+      "nonvacuity": "At α = 1/√2 the two single-copy amplitudes are both nonzero and the input pair is entangled.",
+      "quantifiers": "Each position in Fin n uses the same α, and the coefficient formula applies to every pair of binary words.",
+      "scope_and_credit": "The paper fixes this qubit family for Section 3. The proposed extension about arbitrary shared states has a separate location in Section 5.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty Kraus family cannot satisfy completeness on the nonempty word space. A singleton family permits unitary strategies.",
+      "clause": "joint-channel",
+      "conclusion": "Finite-dimensional Kraus representation covers the full set of CPTP maps between the n-qubit input and output registers.",
+      "definitions": "Each K acts on the whole received word. Tensoring K with identity implements its action while retaining Alice’s word.",
+      "dependencies": "Section 2 defines CPTP maps and gives the Choi conditions. Section 3 equation (4) uses one joint channel.",
+      "hypotheses": "The sum of each Kraus adjoint times its operator equals the identity, imposing trace preservation. The Kraus form gives complete positivity.",
+      "nonvacuity": "The singleton family whose operator is the identity satisfies completeness for every allowed game size.",
+      "quantifiers": "The Kraus count m and family of matrices are existentially quantified after the universal game parameters are fixed.",
+      "scope_and_credit": "The frozen statement uses the ordinary model of Section 3. Section 4 studies strategies with postselection and restarting.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At θ = 0 the winning projection is onto the span of 00. At θ = π/2 it is onto the span of 11.",
+      "clause": "local-projectors",
+      "conclusion": "The projections sum to the identity and outcome 1 is the paper’s winning outcome in each individual measurement.",
+      "definitions": "The vector has cosine amplitude on 00 and sine amplitude on 11. Its outer product is outcome 1 and its complementary projection is outcome 0.",
+      "dependencies": "The projection, its complement and the win label come from Section 3 equation (2) and the sentence after it.",
+      "hypotheses": "The trigonometric identity cos² θ + sin² θ = 1 makes the winning vector a unit vector throughout the stated angle interval.",
+      "nonvacuity": "For θ = π/4 the winning projection has a unit vector with both diagonal amplitudes nonzero.",
+      "quantifiers": "For every pair of returned and retained qubits there are two outcomes indexed by Fin 2, with the same θ at each site.",
+      "scope_and_credit": "The rank-one projector belongs to the particular qubit game defined by the paper authors. Arbitrary measurements are part of a separate extension.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At k = n the outcome sum has just the all-winning word. At n = k = 1 it gives the one-game winning projector.",
+      "clause": "certain-at-least-k-wins",
+      "conclusion": "The equality setting the trace to 1 exactly expresses certain success for at least k wins under the chosen channel.",
+      "definitions": "Each word determines the tensor product of the corresponding local projections. The trace at lines 29–31 gives the probability of their disjoint union.",
+      "dependencies": "Section 2 gives the trace probability rule. Section 3 equation (4) and its sequel specify the joint channel and local measurements.",
+      "hypotheses": "Alice applies the specified local measurements to a unit-trace state produced by the joint channel. The individual outcomes may be correlated.",
+      "nonvacuity": "The all-winning word is included whenever k ≤ n, and the identity channel attains certainty at α = 1 and θ = 0.",
+      "quantifiers": "The outcome sum runs over each binary word whose count of positions labeled 1 is at least k, including words with additional wins.",
+      "scope_and_credit": "Section 5 asks about certainty above the half boundary. Theorem 2 is the paper’s result for the event of at least one win.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The slice n = k = 1 is the single game. Squaring the cosine preserves the sign-independent probability for the whole angle interval.",
+      "clause": "single-game-criterion",
+      "conclusion": "Certain strict-majority success implies single-game certainty. Independent copies of a certain single-game strategy give the reverse implication.",
+      "definitions": "The left-hand condition combines Kraus completeness and success probability one. The right-hand condition equates the first diagonal probabilities of the retained qubit.",
+      "dependencies": "The scalar criterion uses the pair state and winning vector from equations (1) and (2). The fixed later theorem has the same equality.",
+      "hypotheses": "The strict count bounds and shared state and measurement parameters apply to both directions of the biconditional.",
+      "nonvacuity": "The equality holds for α = 1 and θ = 0 and fails for α = 1 and θ = π/4, so it distinguishes admissible parameters.",
+      "quantifiers": "For each allowed n, k, α and θ there is a strategy existence question whose scalar criterion is independent of the channel.",
+      "scope_and_credit": "The equivalence formalizes the paper’s upper threshold and the certain-single-game case. The full Lean proof is TrureTuring’s later result.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "0731980a92b4cc772816855c6cfa416a8623046ec88d235aad828e5540d0c21e",
+  "repository": "lean4human/L4H-20261209-163730-9D7A-AMRStrictMajorityQuantumHedging",
+  "reviewer_operation": "site-review-ACAt3OwspWA14iyro5aAtreA6TAEj4wpd9lNR74KLqo",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The six clauses cover the universal game and threshold parameters, independent input copies, full joint CPTP strategy space, both local measurement outcomes, the at-least-k event with probability one, and both directions of the single-game certainty equivalence. They track the frozen Original statement and its assumptions. The questions about general k, winning strategies and loss-tolerant interactions have distinct paper coordinates.",
+  "source_digest": "1440d822987c528c64b0f4becc55e51b0cca5b6d04f267a3860da9739f91734f",
+  "target_id": "proposition"
+}
